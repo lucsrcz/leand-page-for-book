@@ -6,7 +6,8 @@
   box-sizing: border-box;
 }
 
-:root {
+:root,
+[data-theme="dark"] {
   --flame-orange: #e8651a;
   --flame-red: #b8390e;
   --flame-gold: #f5a623;
@@ -14,6 +15,33 @@
   --dark-card: #111111;
   --text-light: #f0ece4;
   --text-muted: rgba(240, 236, 228, 0.6);
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.06);
+  --card-bg-hover: rgba(255,255,255,0.08);
+  --nav-scrolled-bg: rgba(10, 10, 10, 0.9);
+  --nav-border: rgba(255,255,255,0.05);
+  --overlay-gradient: linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.5) 65%, rgba(10,10,10,1) 100%);
+  --overlay-side: linear-gradient(90deg, rgba(10,10,10,0.6) 0%, transparent 50%);
+  --mobile-menu-bg: rgba(10, 10, 10, 0.97);
+  --footer-bg: #050505;
+  --shadow-color: rgba(0,0,0,0.4);
+}
+
+[data-theme="light"] {
+  --dark-bg: #f5f0e8;
+  --dark-card: #ffffff;
+  --text-light: #1a1205;
+  --text-muted: rgba(26, 18, 5, 0.6);
+  --card-bg: rgba(0,0,0,0.03);
+  --card-border: rgba(0,0,0,0.08);
+  --card-bg-hover: rgba(0,0,0,0.06);
+  --nav-scrolled-bg: rgba(245, 240, 232, 0.92);
+  --nav-border: rgba(0,0,0,0.08);
+  --overlay-gradient: linear-gradient(180deg, rgba(245,240,232,0.3) 0%, rgba(245,240,232,0) 30%, rgba(245,240,232,0.5) 65%, rgba(245,240,232,1) 100%);
+  --overlay-side: linear-gradient(90deg, rgba(245,240,232,0.5) 0%, transparent 50%);
+  --mobile-menu-bg: rgba(245, 240, 232, 0.97);
+  --footer-bg: #e8e0d0;
+  --shadow-color: rgba(0,0,0,0.12);
 }
 
 html {
@@ -25,6 +53,7 @@ body {
   background-color: var(--dark-bg);
   color: var(--text-light);
   overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 .container {
@@ -86,10 +115,11 @@ body {
 }
 
 .nav.scrolled {
-  background: rgba(10, 10, 10, 0.9);
+  background: var(--nav-scrolled-bg);
   backdrop-filter: blur(20px);
   padding: 1rem 3rem;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid var(--nav-border);
+  transition: all 0.4s;
 }
 
 .nav__logo {
@@ -166,7 +196,7 @@ body {
 .mobile-menu {
   position: fixed;
   inset: 0;
-  background: rgba(10, 10, 10, 0.97);
+  background: var(--mobile-menu-bg);
   z-index: 99;
   display: none;
   align-items: center;
@@ -223,17 +253,20 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
-  filter: brightness(0.65);
+  object-position: center center;
+  filter: brightness(0.5);
+  image-rendering: high-quality;
+  -ms-interpolation-mode: bicubic;
 }
 
 .hero__overlay {
   position: absolute;
   inset: 0;
   background: 
-    linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.5) 65%, rgba(10,10,10,1) 100%),
-    linear-gradient(90deg, rgba(10,10,10,0.6) 0%, transparent 50%);
+    var(--overlay-gradient),
+    var(--overlay-side);
   z-index: 1;
+  transition: background 0.4s ease;
 }
 
 .hero__content {
@@ -295,8 +328,8 @@ body {
 }
 
 .stat-card {
-  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(135deg, var(--card-bg), var(--card-bg));
+  border: 1px solid var(--card-border);
   border-radius: 20px;
   padding: 1.5rem 2rem;
   min-width: 160px;
@@ -591,8 +624,8 @@ body {
 }
 
 .path-card {
-  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
-  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(135deg, var(--card-bg), var(--card-bg));
+  border: 1px solid var(--card-border);
   border-radius: 20px;
   padding: 2rem 1.5rem;
   transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -753,8 +786,8 @@ body {
 }
 
 .testimonial-card {
-  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
-  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(135deg, var(--card-bg), var(--card-bg));
+  border: 1px solid var(--card-border);
   border-radius: 20px;
   padding: 2rem;
   transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -1184,6 +1217,89 @@ body {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  background: linear-gradient(135deg, rgba(232, 101, 26, 0.1), rgba(184, 57, 14, 0.05));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.theme-toggle:hover {
+  border-color: var(--flame-gold);
+  box-shadow: 0 0 20px rgba(245, 166, 35, 0.2);
+  transform: scale(1.1);
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  font-size: 1.2rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  line-height: 1;
+}
+
+/* Dark mode: show sun (to switch to light), hide moon */
+[data-theme="dark"] .theme-toggle__sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme="dark"] .theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+/* Light mode: show moon (to switch to dark), hide sun */
+[data-theme="light"] .theme-toggle__sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+[data-theme="light"] .theme-toggle__moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme="light"] .theme-toggle {
+  border-color: rgba(26, 18, 5, 0.2);
+  background: linear-gradient(135deg, rgba(232, 101, 26, 0.08), rgba(245, 166, 35, 0.05));
+}
+
+/* Light mode specific overrides */
+[data-theme="light"] .nav__logo {
+  filter: brightness(0.8);
+}
+
+[data-theme="light"] .hero__bg img {
+  filter: brightness(0.7);
+}
+
+[data-theme="light"] .highlight {
+  filter: brightness(0.85);
+}
+
+[data-theme="light"] .stat-card,
+[data-theme="light"] .path-card,
+[data-theme="light"] .testimonial-card {
+  box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+[data-theme="light"] .nav__hamburger span {
+  background: var(--text-light);
+}
+
+[data-theme="light"] .mobile-menu a {
+  color: var(--text-light);
 }
 
 /* ===== RESPONSIVE ===== */

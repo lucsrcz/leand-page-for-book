@@ -22,6 +22,12 @@
       <li><a href="#autor">Autor</a></li>
       <li><a href="#depoimentos">Depoimentos</a></li>
       <li><a href="#comprar" class="nav__cta">Comprar Agora</a></li>
+      <li>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+          <span class="theme-toggle__icon theme-toggle__sun">☀️</span>
+          <span class="theme-toggle__icon theme-toggle__moon">🌙</span>
+        </button>
+      </li>
     </ul>
     <button class="nav__hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -43,7 +49,7 @@
   <!-- Hero Section -->
   <section class="hero" id="inicio">
     <div class="hero__bg">
-      <img src="bg.png" alt="Mão emergindo das chamas" loading="eager">
+      <img src="twelve_paths.png" alt="Os 12 Caminhos da Riqueza" loading="eager">
     </div>
     <div class="hero__overlay"></div>
     
@@ -578,6 +584,21 @@
 
     const heroStats = document.querySelector('.hero__stats');
     if (heroStats) counterObserver.observe(heroStats);
+
+    // === Theme Toggle ===
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    root.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
   </script>
 
 </body>
